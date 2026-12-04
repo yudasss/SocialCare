@@ -1,0 +1,8 @@
+# ==============================================================================
+# Cron Schedule Configuration for SocialCare Production
+# Menjalankan Laravel Task Scheduler setiap menit (untuk payments:check-expired dll.)
+# Tambahkan ke crontab via: crontab -u www-data -e
+# ==============================================================================
+
+* * * * * cd /var/www/socialcare && php artisan schedule:run >> /dev/null 2>&1
+

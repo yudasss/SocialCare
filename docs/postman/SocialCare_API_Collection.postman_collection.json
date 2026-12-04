@@ -1,0 +1,3125 @@
+{
+    "info": {
+        "_postman_id": "bfecff9e-01fa-4176-8c38-ab6b10ffe730",
+        "name": "SocialCare REST API Collection v1",
+        "description": "Dokumentasi Komprehensif REST API SocialCare - Sistem Manajemen Donasi & Bantuan Sosial Berbasis Multi-Tenant",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "01. Health & Foundation",
+            "item": [
+                {
+                    "name": "API Health Check",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/health",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "health"
+                            ]
+                        },
+                        "description": "Cek status koneksi aplikasi dan database."
+                    }
+                },
+                {
+                    "name": "Simulasi Global Error",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/health/error-simulation",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "health",
+                                "error-simulation"
+                            ]
+                        },
+                        "description": "Simulasi respon 500 error terstandar."
+                    }
+                },
+                {
+                    "name": "Simulasi Business Exception",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/health/business-exception",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "health",
+                                "business-exception"
+                            ]
+                        },
+                        "description": "Simulasi respon 422 business error terstandar."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "02. Authentication & Profile",
+            "item": [
+                {
+                    "name": "Register Pengguna Baru",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/register",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "register"
+                            ]
+                        },
+                        "description": "Mendaftarkan akun baru (default role: Donatur).",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Donatur Dermawan\",\n    \"email\": \"donatur@example.com\",\n    \"password\": \"Rahasia123!\",\n    \"password_confirmation\": \"Rahasia123!\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Login Pengguna",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "login"
+                            ]
+                        },
+                        "description": "Login untuk mendapatkan Bearer Token Sanctum.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"admin@yayasan.org\",\n    \"password\": \"Rahasia123!\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Lihat Profil Sendiri",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "profile"
+                            ]
+                        },
+                        "description": "Melihat data profil pengguna aktif."
+                    }
+                },
+                {
+                    "name": "Update Profil Sendiri",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "profile"
+                            ]
+                        },
+                        "description": "Memperbarui nama dan profil akun.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Donatur Dermawan Update\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Ubah Kata Sandi",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/change-password",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "change-password"
+                            ]
+                        },
+                        "description": "Mengubah password akun aktif.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"current_password\": \"Rahasia123!\",\n    \"new_password\": \"PasswordBaru123!\",\n    \"new_password_confirmation\": \"PasswordBaru123!\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Daftar Token Aktif",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/tokens",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "tokens"
+                            ]
+                        },
+                        "description": "Melihat token Sanctum aktif pengguna."
+                    }
+                },
+                {
+                    "name": "Logout (Revoke Token)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/logout",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "logout"
+                            ]
+                        },
+                        "description": "Mencabut sesi token aktif."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "03. Role & Permissions",
+            "item": [
+                {
+                    "name": "Daftar Seluruh Roles",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/roles",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "roles"
+                            ]
+                        },
+                        "description": "Super Admin Platform & Admin Organisasi."
+                    }
+                },
+                {
+                    "name": "Daftar Seluruh Permissions",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/permissions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "permissions"
+                            ]
+                        },
+                        "description": "Melihat daftar permissions Spatie."
+                    }
+                },
+                {
+                    "name": "Assign Role ke Pengguna",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/roles/assign",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "roles",
+                                "assign"
+                            ]
+                        },
+                        "description": "Menetapkan role ke akun user.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"user_id\": 2,\n    \"role\": \"Petugas Sosial\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Remove Role dari Pengguna",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/roles/remove",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "roles",
+                                "remove"
+                            ]
+                        },
+                        "description": "Mencabut role dari user.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"user_id\": 2,\n    \"role\": \"Petugas Sosial\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Buat Custom Role Baru",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Koordinator Lapangan Bencana\",\n    \"permissions\": [\n        \"programs.view\",\n        \"distributions.view\",\n        \"distributions.confirm\"\n    ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/roles",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "roles"
+                            ]
+                        },
+                        "description": "Membuat custom role baru secara dinamis (D.1 Dynamic Role Management)."
+                    }
+                },
+                {
+                    "name": "Detail Role Spesifik",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/roles/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "roles",
+                                "1"
+                            ]
+                        },
+                        "description": "Melihat detail spesifik role beserta permissions yang dimilikinya."
+                    }
+                },
+                {
+                    "name": "Update Custom Role",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Koordinator Bencana & Logistik\",\n    \"permissions\": [\n        \"programs.view\",\n        \"distributions.view\",\n        \"distributions.confirm\",\n        \"distributions.proof_upload\"\n    ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/roles/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "roles",
+                                "1"
+                            ]
+                        },
+                        "description": "Memperbarui nama dan permissions custom role (Role sistem dilarang direname)."
+                    }
+                },
+                {
+                    "name": "Hapus Custom Role",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/roles/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "roles",
+                                "1"
+                            ]
+                        },
+                        "description": "Menghapus custom role (Role sistem terproteksi dan dilarang dihapus)."
+                    }
+                },
+                {
+                    "name": "Sinkronisasi Permission Role",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"permissions\": [\n        \"programs.view\",\n        \"reports.view\"\n    ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/roles/1/permissions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auth",
+                                "roles",
+                                "1",
+                                "permissions"
+                            ]
+                        },
+                        "description": "Sinkronisasi permissions pada role secara batch."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "04. Organizations (Multi-Tenant)",
+            "item": [
+                {
+                    "name": "Daftar Organisasi (Super Admin)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organizations",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "organizations"
+                            ]
+                        },
+                        "description": "Daftar yayasan mitra platform."
+                    }
+                },
+                {
+                    "name": "Buat Organisasi Baru",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organizations",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "organizations"
+                            ]
+                        },
+                        "description": "Khusus Super Admin Platform.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Yayasan Peduli Insan\",\n    \"email\": \"info@peduliinsan.org\",\n    \"phone_number\": \"081234567890\",\n    \"address\": \"Jl. Kemanusiaan No. 10\",\n    \"city\": \"Jakarta Selatan\",\n    \"province\": \"DKI Jakarta\",\n    \"legal_number\": \"AHU-00123.AH.01.04.2024\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Detail Organisasi",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organizations/{{org_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "organizations",
+                                "{{org_id}}"
+                            ]
+                        },
+                        "description": "Detail informasi yayasan."
+                    }
+                },
+                {
+                    "name": "Update Data Organisasi",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organizations/{{org_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "organizations",
+                                "{{org_id}}"
+                            ]
+                        },
+                        "description": "Memperbarui profil yayasan.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Yayasan Peduli Insan Sejahtera\",\n    \"email\": \"kontak@peduliinsan.org\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Update Pengaturan Organisasi",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/settings",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "organizations",
+                                "{{org_id}}",
+                                "settings"
+                            ]
+                        },
+                        "description": "Memperbarui rekening bank dan konfigurasi.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"bank_name\": \"Bank Syariah Indonesia (BSI)\",\n    \"bank_account_number\": \"7123456789\",\n    \"bank_account_holder\": \"Yayasan Peduli Insan\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Hapus Organisasi (Soft Delete)",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/organizations/{{org_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "organizations",
+                                "{{org_id}}"
+                            ]
+                        },
+                        "description": "Super Admin only."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "05. Donation Programs & Categories",
+            "item": [
+                {
+                    "name": "Katalog Program Publik (Guest)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/programs",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "programs"
+                            ]
+                        },
+                        "description": "Melihat program donasi aktif yang dipublikasikan."
+                    }
+                },
+                {
+                    "name": "Detail Program Publik (Slug)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/programs/{{program_slug}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "programs",
+                                "{{program_slug}}"
+                            ]
+                        },
+                        "description": "Detail kampanye donasi publik."
+                    }
+                },
+                {
+                    "name": "Admin: Daftar Kategori Donasi",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-categories",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-categories"
+                            ]
+                        },
+                        "description": "Daftar kategori kampanye donasi."
+                    }
+                },
+                {
+                    "name": "Admin: Tambah Kategori Donasi",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-categories",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-categories"
+                            ]
+                        },
+                        "description": "Membuat kategori donasi baru.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Pendidikan & Beasiswa\",\n    \"description\": \"Program bantuan biaya sekolah dan santunan yatim.\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Admin: Daftar Program Organisasi",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-programs",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-programs"
+                            ]
+                        },
+                        "description": "Daftar program terisolasi per yayasan."
+                    }
+                },
+                {
+                    "name": "Admin: Buat Program Donasi Baru",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donation-programs",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donation-programs"
+                            ]
+                        },
+                        "description": "Menerbitkan kampanye donasi baru.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"donation_category_id\": 1,\n    \"title\": \"Beasiswa Yatim Dhuafa 2026\",\n    \"summary\": \"Bantu biaya sekolah 100 anak yatim dhuafa.\",\n    \"description\": \"Rincian lengkap kebutuhan program pendidikan.\",\n    \"target_amount\": 50000000,\n    \"start_date\": \"2026-11-10\",\n    \"end_date\": \"2027-02-08\",\n    \"is_published\": true,\n    \"is_urgent\": false\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "06. Donor Management",
+            "item": [
+                {
+                    "name": "Profil Donatur Saya",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donor/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donor",
+                                "profile"
+                            ]
+                        },
+                        "description": "Melihat profil dan preferensi donatur."
+                    }
+                },
+                {
+                    "name": "Update Preferensi Donatur",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donor/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donor",
+                                "profile"
+                            ]
+                        },
+                        "description": "Mengatur privasi anonim dan preferensi notifikasi.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phone_number\": \"081298765432\",\n    \"default_anonymous\": true,\n    \"notify_on_distribution\": true\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Riwayat Donasi Saya",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donor/history",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donor",
+                                "history"
+                            ]
+                        },
+                        "description": "Melihat riwayat donasi pengguna."
+                    }
+                },
+                {
+                    "name": "Admin: Cari & Kelola Donatur",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/donors",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "donors"
+                            ]
+                        },
+                        "description": "Pencarian donatur oleh Admin Organisasi."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "07. Money Donation Transactions",
+            "item": [
+                {
+                    "name": "Inisiasi Donasi Uang (Guest/Auth)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donations/money",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donations",
+                                "money"
+                            ]
+                        },
+                        "description": "Menghasilkan kode unik 3 digit dan kode donasi.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"organization_id\": 1,\n    \"donation_program_id\": 1,\n    \"nominal_amount\": 250000,\n    \"donor_name\": \"Budi Santoso\",\n    \"donor_email\": \"budi@example.com\",\n    \"donor_phone\": \"081234567890\",\n    \"is_anonymous\": false,\n    \"payment_method\": \"manual_bank_transfer\",\n    \"donor_notes\": \"Semoga berkah untuk adik-adik.\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Detail Donasi Publik",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donations/{{donation_code}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donations",
+                                "{{donation_code}}"
+                            ]
+                        },
+                        "description": "Cek status pembayaran donasi."
+                    }
+                },
+                {
+                    "name": "Admin: Daftar Donasi Uang Masuk",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/donations/money",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "donations",
+                                "money"
+                            ]
+                        },
+                        "description": "Daftar transaksi donasi uang."
+                    }
+                },
+                {
+                    "name": "Admin: Verifikasi Donasi Uang",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/donations/money/1/verify",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "donations",
+                                "money",
+                                "1",
+                                "verify"
+                            ]
+                        },
+                        "description": "Memverifikasi pembayaran donasi & menambah progress program."
+                    }
+                },
+                {
+                    "name": "Admin: Tolak Donasi Uang",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/donations/money/1/reject",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "donations",
+                                "money",
+                                "1",
+                                "reject"
+                            ]
+                        },
+                        "description": "Menolak pembayaran donasi palsu.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"reason\": \"Bukti mutasi rekening tidak valid.\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "08. Goods Donation Transactions",
+            "item": [
+                {
+                    "name": "Inisiasi Donasi Barang (Multi-Item)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donations/goods",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donations",
+                                "goods"
+                            ]
+                        },
+                        "description": "Mendaftarkan paket donasi barang logistik.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"organization_id\": 1,\n    \"donation_program_id\": 1,\n    \"donor_name\": \"Ibu Rahmawati\",\n    \"donor_email\": \"rahma@example.com\",\n    \"donor_phone\": \"081299998888\",\n    \"items\": [\n        {\n            \"item_category_id\": 1,\n            \"item_name\": \"Beras Pandan Wangi 10kg\",\n            \"quantity\": 5,\n            \"unit\": \"karung\",\n            \"estimated_value\": 750000,\n            \"condition\": \"new\"\n        }\n    ]\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Update Resi & Ekspedisi Pengiriman",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/donations/{{donation_code}}/delivery",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "donations",
+                                "{{donation_code}}",
+                                "delivery"
+                            ]
+                        },
+                        "description": "Donatur menginput nomor resi barang.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"courier_name\": \"JNE Express\",\n    \"tracking_number\": \"JNE1234567890\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Admin: Terima & Verifikasi Donasi Barang",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/donations/goods/1/receive",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "donations",
+                                "goods",
+                                "1",
+                                "receive"
+                            ]
+                        },
+                        "description": "Mencatat lokasi penyimpanan di gudang.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"received_items\": [\n        {\n            \"item_id\": 1,\n            \"storage_location\": \"Gudang Utama - Rak B2\",\n            \"notes\": \"Diterima dalam kemasan rapi dan utuh.\"\n        }\n    ]\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Admin: Stok Inventaris Barang Gudang",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/donations/goods/inventory",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "donations",
+                                "goods",
+                                "inventory"
+                            ]
+                        },
+                        "description": "Melihat daftar stok inventaris barang di gudang yang siap disalurkan (real-time kalkulasi dari MySQL)."
+                    }
+                },
+                {
+                    "name": "Admin: Tolak Donasi Barang",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"reason\": \"Kondisi barang rusak berat dan tidak layak untuk disalurkan kepada penerima bantuan.\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/donations/goods/1/reject",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "donations",
+                                "goods",
+                                "1",
+                                "reject"
+                            ]
+                        },
+                        "description": "Menolak transaksi donasi barang pending (status barang menjadi disposed)."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "09. Beneficiary Management",
+            "item": [
+                {
+                    "name": "Daftar Penerima Bansos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/beneficiaries",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "beneficiaries"
+                            ]
+                        },
+                        "description": "Daftar warga penerima bantuan."
+                    }
+                },
+                {
+                    "name": "Daftarkan Penerima Bansos Baru",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/beneficiaries",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "beneficiaries"
+                            ]
+                        },
+                        "description": "Mendaftarkan warga calon penerima bantuan.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"nik\": \"3201012345670001\",\n    \"family_card_number\": \"3201012345670002\",\n    \"full_name\": \"Bapak Sudirman\",\n    \"gender\": \"male\",\n    \"birth_date\": \"1975-08-17\",\n    \"phone_number\": \"081233334444\",\n    \"address\": \"Kampung Cibadak RT 02 RW 03\",\n    \"village\": \"Cibadak\",\n    \"district\": \"Sukamakmur\",\n    \"city\": \"Bogor\",\n    \"province\": \"Jawa Barat\",\n    \"monthly_income\": 900000,\n    \"dependents_count\": 4,\n    \"housing_status\": \"rent\",\n    \"families\": [\n        {\n            \"nik\": \"3201012345670003\",\n            \"full_name\": \"Ibu Rohani\",\n            \"relationship\": \"wife\"\n        }\n    ]\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Tugaskan Petugas Sosial",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/beneficiaries/1/assign",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "beneficiaries",
+                                "1",
+                                "assign"
+                            ]
+                        },
+                        "description": "Menugaskan surveyor lapangan.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"assigned_to\": 2\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "10. Assistance Applications",
+            "item": [
+                {
+                    "name": "Daftar Jenis Bantuan (CRUD)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/assistance-types",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "assistance-types"
+                            ]
+                        },
+                        "description": "Sembako, Santunan Tunai, Beasiswa, Bedah Rumah."
+                    }
+                },
+                {
+                    "name": "Daftar Pengajuan Bansos (Admin)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/assistance-applications",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "assistance-applications"
+                            ]
+                        },
+                        "description": "Daftar permohonan bansos masuk."
+                    }
+                },
+                {
+                    "name": "Ajukan Bansos (oleh Petugas/Admin)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/assistance-applications",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "assistance-applications"
+                            ]
+                        },
+                        "description": "Mengajukan permohonan bansos.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"beneficiary_id\": 1,\n    \"assistance_type_id\": 1,\n    \"donation_program_id\": 1,\n    \"requested_amount\": 1500000,\n    \"urgency_level\": \"high\",\n    \"reason_of_need\": \"Kepala keluarga sakit menahun dan anak butuh biaya sekolah.\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Review Pengajuan Bansos",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/assistance-applications/1/review",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "assistance-applications",
+                                "1",
+                                "review"
+                            ]
+                        },
+                        "description": "Persetujuan / penolakan pengajuan.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"status\": \"approved\",\n    \"approved_amount\": 1500000,\n    \"officer_notes\": \"Disetujui penuh berdasarkan verifikasi berkas.\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Portal Penerima: Riwayat Permohonan",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/beneficiary-portal/applications",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "beneficiary-portal",
+                                "applications"
+                            ]
+                        },
+                        "description": "Akses akun warga di portal."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "11. Field Surveys & Eligibility Assessments",
+            "item": [
+                {
+                    "name": "Daftar Survei Pengajuan",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/assistance-applications/1/surveys",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "assistance-applications",
+                                "1",
+                                "surveys"
+                            ]
+                        },
+                        "description": "Riwayat survei lapangan."
+                    }
+                },
+                {
+                    "name": "Input Hasil Survei Lapangan",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/assistance-applications/1/surveys",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "assistance-applications",
+                                "1",
+                                "surveys"
+                            ]
+                        },
+                        "description": "Petugas sosial menginput temuan fisik lapangan.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"survey_date\": \"2026-11-10\",\n    \"location_address\": \"Kampung Cibadak RT 02 RW 03\",\n    \"housing_score\": 45,\n    \"economic_score\": 40,\n    \"total_score\": 85,\n    \"recommendation\": \"highly_recommended\",\n    \"field_findings\": \"Kondisi rumah semi permanen, lantai tanah, penghasilan tidak tetap.\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Input Keputusan Asesmen Kelayakan",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/assistance-applications/1/assessments",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "assistance-applications",
+                                "1",
+                                "assessments"
+                            ]
+                        },
+                        "description": "Penetapan skor dan kelayakan (auto approve).",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"final_score\": 85,\n    \"eligibility_decision\": \"eligible\",\n    \"assessment_summary\": \"Layak mendapatkan bantuan sembako dan modal usaha.\",\n    \"approved_amount\": 1500000\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "12. Assistance Distributions",
+            "item": [
+                {
+                    "name": "Daftar Penyaluran Bantuan",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/assistance-distributions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "assistance-distributions"
+                            ]
+                        },
+                        "description": "Seluruh agenda & realisasi penyaluran."
+                    }
+                },
+                {
+                    "name": "Jadwalkan / Catat Penyaluran",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/assistance-applications/1/distributions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "assistance-applications",
+                                "1",
+                                "distributions"
+                            ]
+                        },
+                        "description": "Mencatat penyerahan bantuan tunai/barang.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"distribution_date\": \"2026-11-10\",\n    \"channel\": \"direct_goods\",\n    \"status\": \"completed\",\n    \"items\": [\n        {\n            \"item_name\": \"Paket Sembako Beras & Minyak\",\n            \"quantity\": 1,\n            \"unit\": \"paket\"\n        }\n    ],\n    \"funds\": [\n        {\n            \"amount\": 500000,\n            \"payment_method\": \"cash\"\n        }\n    ],\n    \"notes\": \"Diserahkan langsung kepada yang bersangkutan.\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Update Status & Upload BAST Serah Terima",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/assistance-distributions/1/status",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "assistance-distributions",
+                                "1",
+                                "status"
+                            ]
+                        },
+                        "description": "Memperbarui status penyaluran.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"status\": \"completed\",\n    \"notes\": \"Serah terima selesai dengan tanda tangan penerima.\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Portal Penerima: Riwayat Bantuan Diterima",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/beneficiary-portal/applications/1/distributions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "beneficiary-portal",
+                                "applications",
+                                "1",
+                                "distributions"
+                            ]
+                        },
+                        "description": "Penerima melihat bukti serah terima."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "13. Financials, Expenses & Ledger",
+            "item": [
+                {
+                    "name": "Ringkasan Keuangan Organisasi",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/finances/summary",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "finances",
+                                "summary"
+                            ]
+                        },
+                        "description": "Saldo kas, total debit/kredit, breakdown pengeluaran."
+                    }
+                },
+                {
+                    "name": "Daftar Mutasi Buku Besar Kas",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/finances/transactions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "finances",
+                                "transactions"
+                            ]
+                        },
+                        "description": "General ledger saldo berjalan kas."
+                    }
+                },
+                {
+                    "name": "Input Transaksi Kas Manual",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/finances/transactions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "finances",
+                                "transactions"
+                            ]
+                        },
+                        "description": "Mencatat kredit/debit buku besar kas.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"type\": \"credit_donation\",\n    \"amount\": 10000000,\n    \"description\": \"Penerimaan dana kas hibah program CSR.\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Daftar Kategori Pengeluaran",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/expense-categories",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "expense-categories"
+                            ]
+                        },
+                        "description": "Kategori biaya operasional."
+                    }
+                },
+                {
+                    "name": "Catat Pengeluaran Baru",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/expenses",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "expenses"
+                            ]
+                        },
+                        "description": "Mencatat pengeluaran (auto-debit saldo kas).",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"expense_category_id\": 1,\n    \"amount\": 1500000,\n    \"expense_date\": \"2026-11-10\",\n    \"paid_to\": \"CV Logistik Maju\",\n    \"description\": \"Pembelian kardus kemasan paket bansos.\",\n    \"status\": \"approved\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Alokasi Dana dari Program Donasi",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/finances/allocations",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "finances",
+                                "allocations"
+                            ]
+                        },
+                        "description": "Mengalokasikan dana terkumpul program.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"donation_program_id\": 1,\n    \"allocated_amount\": 2000000,\n    \"allocation_date\": \"2026-11-10\",\n    \"purpose\": \"Alokasi paket bansos tahap 1.\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "14. Reports & Structured CSV Exports",
+            "item": [
+                {
+                    "name": "Laporan Arus Kas (Cash Flow)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/reports/cash-flow",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "reports",
+                                "cash-flow"
+                            ]
+                        },
+                        "description": "Saldo awal, total masuk/keluar, saldo akhir."
+                    }
+                },
+                {
+                    "name": "Laporan Transaksi Donasi",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/reports/donations",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "reports",
+                                "donations"
+                            ]
+                        },
+                        "description": "Rekapitulasi donasi uang & barang."
+                    }
+                },
+                {
+                    "name": "Laporan Penyaluran Bansos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/reports/distributions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "reports",
+                                "distributions"
+                            ]
+                        },
+                        "description": "Rekap bansos disalurkan dan penerima terlayani."
+                    }
+                },
+                {
+                    "name": "Laporan Biaya Pengeluaran",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/reports/expenses",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "reports",
+                                "expenses"
+                            ]
+                        },
+                        "description": "Rekap pengeluaran per kategori."
+                    }
+                },
+                {
+                    "name": "Unduh CSV Arus Kas",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/reports/export/cash-flow",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "reports",
+                                "export",
+                                "cash-flow"
+                            ]
+                        },
+                        "description": "Ekspor CSV stream UTF-8 BOM untuk Excel."
+                    }
+                },
+                {
+                    "name": "Unduh CSV Donasi",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/reports/export/donations",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "reports",
+                                "export",
+                                "donations"
+                            ]
+                        },
+                        "description": "Ekspor CSV riwayat donasi."
+                    }
+                },
+                {
+                    "name": "Unduh CSV Penyaluran",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/reports/export/distributions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "reports",
+                                "export",
+                                "distributions"
+                            ]
+                        },
+                        "description": "Ekspor CSV penyaluran bantuan."
+                    }
+                },
+                {
+                    "name": "Unduh CSV Pengeluaran",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/reports/export/expenses",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "reports",
+                                "export",
+                                "expenses"
+                            ]
+                        },
+                        "description": "Ekspor CSV biaya pengeluaran."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "15. Public Transparency",
+            "item": [
+                {
+                    "name": "Transparansi Program Donasi (Publik)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/transparency/programs/{{program_slug}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "transparency",
+                                "programs",
+                                "{{program_slug}}"
+                            ]
+                        },
+                        "description": "Progress dana, donatur terkini, bansos tersalurkan (nama tersamar)."
+                    }
+                },
+                {
+                    "name": "Transparansi Kinerja Organisasi (Publik)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/transparency/organizations/{{org_slug}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "transparency",
+                                "organizations",
+                                "{{org_slug}}"
+                            ]
+                        },
+                        "description": "Rekapitulasi keterbukaan publik yayasan."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "16. User Notifications",
+            "item": [
+                {
+                    "name": "Daftar Notifikasi Pengguna",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/notifications",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "notifications"
+                            ]
+                        },
+                        "description": "Melihat daftar notifikasi in-app dan unread count."
+                    }
+                },
+                {
+                    "name": "Tandai Satu Notifikasi Terbaca",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/notifications/notification-uuid-here/read",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "notifications",
+                                "notification-uuid-here",
+                                "read"
+                            ]
+                        },
+                        "description": "Mark single notification as read."
+                    }
+                },
+                {
+                    "name": "Tandai Seluruh Notifikasi Terbaca",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/notifications/read-all",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "notifications",
+                                "read-all"
+                            ]
+                        },
+                        "description": "Mark all notifications as read."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "17. Audit Trail Logs",
+            "item": [
+                {
+                    "name": "Daftar Log Aktivitas (Admin)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/audit-logs",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "audit-logs"
+                            ]
+                        },
+                        "description": "Melihat riwayat login, logout, verifikasi, dan mutasi."
+                    }
+                },
+                {
+                    "name": "Detail Catatan Log Aktivitas",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/admin/audit-logs/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "admin",
+                                "audit-logs",
+                                "1"
+                            ]
+                        },
+                        "description": "Rincian snapshot properti dan IP forensik log."
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,451 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "SocialCare REST API",
+        "description": "Spesifikasi OpenAPI 3.0.3 resmi untuk SocialCare REST API. Mencakup arsitektur 10 role bawaan sistem, Separation of Duties (SoD), Dynamic Role Management, dan inventaris gudang donasi barang.",
+        "version": "2.1.0",
+        "contact": {
+            "name": "Tim Pengembang SocialCare",
+            "email": "dev@socialcare.id"
+        }
+    },
+    "servers": [
+        {
+            "url": "http://127.0.0.1:8000/api/v1",
+            "description": "Local Development Server (Laragon)"
+        }
+    ],
+    "components": {
+        "securitySchemes": {
+            "sanctumAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT",
+                "description": "Masukkan Bearer Token Sanctum yang didapatkan dari endpoint /auth/login atau /auth/register."
+            }
+        },
+        "schemas": {
+            "StandardSuccessResponse": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "message": {
+                        "type": "string",
+                        "example": "Operasi berhasil."
+                    },
+                    "data": {
+                        "type": "object"
+                    }
+                }
+            },
+            "StandardErrorResponse": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "message": {
+                        "type": "string",
+                        "example": "Terjadi kesalahan pada permintaan Anda."
+                    },
+                    "errors": {
+                        "type": "object",
+                        "nullable": true
+                    }
+                }
+            }
+        }
+    },
+    "paths": {
+        "/health": {
+            "get": {
+                "tags": [
+                    "Health & Foundation"
+                ],
+                "summary": "Cek status kesehatan API & database",
+                "responses": {
+                    "200": {
+                        "description": "Koneksi API dan database normal",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StandardSuccessResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/register": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Registrasi akun pengguna baru",
+                "responses": {
+                    "201": {
+                        "description": "Registrasi berhasil"
+                    }
+                }
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Login pengguna dan peroleh token Sanctum",
+                "responses": {
+                    "200": {
+                        "description": "Login berhasil, token diterbitkan"
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded"
+                    }
+                }
+            }
+        },
+        "/programs": {
+            "get": {
+                "tags": [
+                    "Public Donation Programs"
+                ],
+                "summary": "Katalog program donasi publik yang aktif",
+                "responses": {
+                    "200": {
+                        "description": "Daftar program donasi"
+                    }
+                }
+            }
+        },
+        "/donations/money": {
+            "post": {
+                "tags": [
+                    "Donations"
+                ],
+                "summary": "Inisiasi transaksi donasi uang masuk",
+                "responses": {
+                    "201": {
+                        "description": "Donasi berhasil diinisiasi dengan kode unik 3 digit"
+                    }
+                }
+            }
+        },
+        "/transparency/programs/{slug}": {
+            "get": {
+                "tags": [
+                    "Public Transparency"
+                ],
+                "summary": "Laporan transparansi publik program donasi (identitas tersamar)",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Laporan transparansi program donasi"
+                    }
+                }
+            }
+        },
+        "/admin/reports/cash-flow": {
+            "get": {
+                "tags": [
+                    "Admin Reports"
+                ],
+                "summary": "Laporan arus kas (Cash Flow) organisasi",
+                "security": [
+                    {
+                        "sanctumAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Laporan arus kas dengan saldo awal dan saldo akhir"
+                    }
+                }
+            }
+        },
+        "/auth/roles": {
+            "post": {
+                "tags": [
+                    "Authentication & Roles"
+                ],
+                "summary": "Membuat custom role baru secara dinamis",
+                "security": [
+                    {
+                        "SanctumAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Koordinator Lapangan Bencana"
+                                    },
+                                    "permissions": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "programs.view",
+                                            "distributions.view",
+                                            "distributions.confirm"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Role baru berhasil dibuat."
+                    },
+                    "422": {
+                        "description": "Validasi nama role unik atau permissions gagal."
+                    }
+                }
+            }
+        },
+        "/auth/roles/{id}": {
+            "get": {
+                "tags": [
+                    "Authentication & Roles"
+                ],
+                "summary": "Menampilkan detail role beserta permissions",
+                "security": [
+                    {
+                        "SanctumAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail role berhasil diambil."
+                    },
+                    "404": {
+                        "description": "Role tidak ditemukan."
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Authentication & Roles"
+                ],
+                "summary": "Memperbarui nama dan permissions custom role",
+                "security": [
+                    {
+                        "SanctumAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "permissions": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Role berhasil diperbarui."
+                    },
+                    "422": {
+                        "description": "Role sistem dilarang diubah namanya."
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Authentication & Roles"
+                ],
+                "summary": "Menghapus custom role dinamis",
+                "security": [
+                    {
+                        "SanctumAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Role berhasil dihapus."
+                    },
+                    "422": {
+                        "description": "Role bawaan sistem atau role dengan pengguna aktif dilarang dihapus."
+                    }
+                }
+            }
+        },
+        "/auth/roles/{id}/permissions": {
+            "post": {
+                "tags": [
+                    "Authentication & Roles"
+                ],
+                "summary": "Sinkronisasi batch permission pada role",
+                "security": [
+                    {
+                        "SanctumAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "permissions"
+                                ],
+                                "properties": {
+                                    "permissions": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Permission role berhasil disinkronkan."
+                    },
+                    "422": {
+                        "description": "Super Admin tidak dapat dibatasi."
+                    }
+                }
+            }
+        },
+        "/admin/donations/goods/inventory": {
+            "get": {
+                "tags": [
+                    "Goods Donations"
+                ],
+                "summary": "Melihat stok inventaris barang di gudang yang siap disalurkan",
+                "security": [
+                    {
+                        "SanctumAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "item_category_id",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "storage_location",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "condition",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar stok inventaris barang berhasil dimuat."
+                    },
+                    "403": {
+                        "description": "Akses ditolak."
+                    }
+                }
+            }
+        }
+    }
+}
