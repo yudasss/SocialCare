@@ -1,0 +1,37 @@
+{
+  "_chartjs-DznJW_eQ.js": {
+    "file": "assets/chartjs-DznJW_eQ.js",
+    "name": "chartjs",
+    "imports": [
+      "_vendor-FxdjOUkW.js"
+    ]
+  },
+  "_lucide-BGCBvY_3.js": {
+    "file": "assets/lucide-BGCBvY_3.js",
+    "name": "lucide"
+  },
+  "_vendor-FxdjOUkW.js": {
+    "file": "assets/vendor-FxdjOUkW.js",
+    "name": "vendor"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-D8Yyohn7.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-z_uRQjlQ.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor-FxdjOUkW.js",
+      "_lucide-BGCBvY_3.js",
+      "_chartjs-DznJW_eQ.js"
+    ]
+  }
+}
