@@ -16,17 +16,6 @@
                 <p class="text-sm text-[#57534e] leading-relaxed max-w-sm">
                     Platform manajemen donasi dan bantuan sosial berbasis data nyata. Memastikan setiap rupiah dan barang yang dititipkan donatur tersalurkan secara akuntabel, tepat sasaran, dan terdokumentasi rapi.
                 </p>
-
-                <div class="flex flex-wrap gap-2.5 pt-1">
-                    <div class="inline-flex items-center space-x-2 text-xs text-[#18181b] font-semibold bg-white border border-[#e5dfd4] rounded-full px-3.5 py-2 shadow-2xs">
-                        <x-icon name="shield-check" class="w-4 h-4 text-[#d44009] shrink-0" aria-hidden="true" />
-                        <span>Audit Keuangan &amp; Penyaluran Terbuka</span>
-                    </div>
-                    <div class="inline-flex items-center space-x-2 text-xs text-[#18181b] font-semibold bg-white border border-[#e5dfd4] rounded-full px-3.5 py-2 shadow-2xs">
-                        <x-icon name="database" class="w-4 h-4 text-[#d44009] shrink-0" aria-hidden="true" />
-                        <span>MySQL Multi-Tenant Integrity</span>
-                    </div>
-                </div>
             </div>
 
             {{-- Col 2: Program Donasi --}}
