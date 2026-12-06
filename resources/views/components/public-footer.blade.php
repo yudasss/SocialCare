@@ -77,20 +77,9 @@
             </div>
         </div>
 
-        {{-- Bottom Copyright & System Status --}}
-        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#57534e] space-y-4 sm:space-y-0">
+        {{-- Bottom Copyright --}}
+        <div class="pt-8 flex items-center justify-center sm:justify-start text-xs text-[#57534e]">
             <p>&copy; {{ date('Y') }} SocialCare Platform. Hak cipta dilindungi undang-undang.</p>
-            <div class="flex flex-wrap items-center justify-center gap-4">
-                <span class="inline-flex items-center space-x-1.5 font-medium text-[#18181b]">
-                    <span class="w-2 h-2 rounded-full bg-[#047857]" aria-hidden="true"></span>
-                    <span>Database Engine: MySQL Terkoneksi</span>
-                </span>
-                <span class="text-[#d6cfc3]" aria-hidden="true">|</span>
-                <span class="inline-flex items-center space-x-1 font-medium text-[#57534e]">
-                    <x-icon name="smartphone" class="w-3.5 h-3.5 text-[#d44009]" aria-hidden="true" />
-                    <span>PWA Offline-Ready</span>
-                </span>
-            </div>
         </div>
     </div>
 </footer>

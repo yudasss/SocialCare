@@ -60,11 +60,6 @@
                         <span>Beranda</span>
                     </a>
                 </div>
-
-                <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#efe6d6] border border-[#e2d8c7] text-[#0f172a]">
-                    <x-icon name="shield-check" class="w-3.5 h-3.5 text-[#cf3e09]" aria-hidden="true" />
-                    <span>Pembayaran Terverifikasi &bull; Midtrans Snap</span>
-                </span>
             </div>
 
             {{-- Program Editorial Banner --}}
