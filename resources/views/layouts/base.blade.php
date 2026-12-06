@@ -36,6 +36,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Styles & Client Bundler -->
+    <script>
+        (function () {
+            try {
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+                var navType = nav ? nav.type : (window.performance && window.performance.navigation && window.performance.navigation.type === 1 ? 'reload' : 'navigate');
+                var sameOriginRef = document.referrer && document.referrer.indexOf(window.location.origin) === 0;
+                if (navType === 'reload' || (navType === 'navigate' && !sameOriginRef)) {
+                    document.documentElement.classList.add('sc-intro-active');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <style>
+        html.sc-intro-active { overflow: hidden; }
+        #sc-page-intro { display: none; position: fixed; inset: 0; z-index: 99999; background: transparent; }
+        html.sc-intro-active #sc-page-intro { display: block; }
+        html.sc-intro-active #sc-page-intro .sc-intro-main { position: fixed; inset: 0; background: #18181b; }
+    </style>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
     {{ $styles ?? '' }}
@@ -44,6 +63,8 @@
       x-data="{ isOffline: !navigator.onLine }"
       @online.window="isOffline = false"
       @offline.window="isOffline = true">
+
+    <x-page-intro />
 
     <!-- Real-time Offline Warning Banner -->
     <div x-show="isOffline"

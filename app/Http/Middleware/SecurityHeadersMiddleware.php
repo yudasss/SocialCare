@@ -20,8 +20,17 @@ class SecurityHeadersMiddleware
 
         $response = $next($request);
 
-        // Header Keamanan Esensial (Anti-Clickjacking, Anti-MIME Sniffing, Anti-XSS)
-        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+        // Izinkan pratinjau iframe hanya pada halaman showcase publik non-autentikasi
+        if ($this->isEmbeddableShowcaseRequest($request)) {
+            $ancestors = trim((string) config('security.showcase_frame_ancestors', "'self' https:"));
+            $response->headers->remove('X-Frame-Options');
+            $response->headers->set('Content-Security-Policy', 'frame-ancestors ' . $ancestors);
+        } else {
+            // Header Anti-Clickjacking ketat untuk API, Login, Dashboard, Admin, dan Pembayaran
+            $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+            $response->headers->set('Content-Security-Policy', "frame-ancestors 'self'");
+        }
+
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('X-XSS-Protection', '1; mode=block');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -37,6 +46,18 @@ class SecurityHeadersMiddleware
         }
 
         return $response;
+    }
+
+    /**
+     * Determine whether the response is a read-only public showcase page safe to embed.
+     */
+    protected function isEmbeddableShowcaseRequest(Request $request): bool
+    {
+        if (! $request->isMethodSafe() || $request->is('api/*') || $request->expectsJson() || $request->user() !== null) {
+            return false;
+        }
+
+        return $request->is('/', 'programs', 'programs/*');
     }
 }
 

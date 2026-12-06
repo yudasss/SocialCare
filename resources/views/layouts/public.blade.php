@@ -20,4 +20,18 @@
     <!-- Public Footer & Transparency Statement -->
     <x-public-footer />
 </div>
+@push('scripts')
+<script>
+    if (window.self !== window.top) {
+        document.querySelectorAll('a[href]').forEach(function (link) {
+            try {
+                var u = new URL(link.href, window.location.origin);
+                if (u.origin === window.location.origin && /^\/(login|register|forgot-password|reset-password|donate|donations|complaints|dashboard)/.test(u.pathname)) {
+                    link.setAttribute('target', '_top');
+                }
+            } catch (e) {}
+        });
+    }
+</script>
+@endpush
 @endsection
