@@ -20,7 +20,7 @@
     <main class="relative z-10 w-full max-w-[980px] rounded-[28px] sm:rounded-[38px] overflow-hidden shadow-2xl shadow-[#d6c9b4]/60 bg-[#cf3e09] border border-[#e5dfd4] grid grid-cols-1 lg:grid-cols-12 min-h-[620px]">
 
         {{-- LEFT PANEL: Warm Ivory Canvas + Donation Illustration + Sweeping S-Curve Wave Divider --}}
-        <div class="lg:col-span-7 relative bg-[#fdfbf7] flex flex-col justify-between p-6 sm:p-10 lg:pr-24 overflow-hidden min-h-[360px] lg:min-h-[620px]">
+        <div class="lg:col-span-7 min-w-0 relative bg-[#fdfbf7] flex flex-col justify-between p-6 sm:p-10 lg:pr-24 overflow-hidden min-h-[360px] lg:min-h-[620px]">
 
             {{-- Sweeping Vertical S-Curve SVG Divider on Desktop --}}
             <svg class="hidden lg:block absolute top-0 right-0 h-full w-32 text-[#cf3e09] pointer-events-none z-20"
@@ -75,7 +75,7 @@
         </div>
 
         {{-- RIGHT PANEL: Vibrant Burnt-Orange Panel --}}
-        <div class="lg:col-span-5 relative bg-[#cf3e09] text-white flex flex-col justify-between px-7 py-9 sm:px-10 sm:py-11">
+        <div class="lg:col-span-5 min-w-0 relative bg-[#cf3e09] text-white flex flex-col justify-between px-6 py-8 sm:px-10 sm:py-11">
 
             {{-- Subtle Warm Glow Circles Inside Orange Panel --}}
             <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -84,7 +84,7 @@
             </div>
 
             {{-- Main Form Content Slot --}}
-            <div class="relative z-10 my-auto space-y-6 w-full max-w-[330px] mx-auto">
+            <div class="relative z-10 my-auto space-y-5 w-full max-w-[360px] mx-auto">
                 @yield('auth-form')
             </div>
 
