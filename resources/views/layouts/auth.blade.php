@@ -12,7 +12,7 @@
 
             <div class="flex justify-center mb-3">
                 <a href="/">
-                    <img src="{{ asset('icons/icon.svg') }}?v={{ @filemtime(public_path('icons/icon.svg')) ?: '20261129' }}" alt="SocialCare" class="w-14 h-14 rounded-2xl shadow-lg shadow-[#f95716]/25 hover:scale-105 transition-transform">
+                    <img src="{{ asset('icons/icon.svg') }}?v={{ @filemtime(public_path('icons/icon.svg')) ?: '20261129' }}" alt="SocialCare" class="w-14 h-14 rounded-2xl border border-[#e5dfd4] shadow-lg shadow-slate-900/10 hover:scale-105 transition-transform">
                 </a>
             </div>
 
