@@ -87,7 +87,7 @@ class SecurityHeadersMiddleware
      */
     protected function isEmbeddableShowcaseRequest(Request $request): bool
     {
-        if (! $request->isMethodSafe() || $request->is('api/*') || $request->expectsJson() || $request->user() !== null) {
+        if (! $request->isMethodSafe() || $request->is('api/*') || $request->expectsJson()) {
             return false;
         }
 
